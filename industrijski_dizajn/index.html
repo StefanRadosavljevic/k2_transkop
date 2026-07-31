@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K2 Transkop — Iskopi, zemljani radovi i prevoz materijala</title>
+  <link rel="icon" type="image/jpeg" href="../logo/k2_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #1C1B16;
+      --bg-1: #242219;
+      --bg-2: #2E2B20;
+      --steel: #4A4534;
+      --steel-line: #5A543E;
+      --yellow: #B7A389;
+      --yellow-deep: #93815F;
+      --off: #EDE8DC;
+      --off-dim: #B7A389;
+      --black-stripe: #1C1B16;
+      --radius: 2px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-0);
+      color: var(--off);
+      font-family: 'Barlow', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .condensed {
+      font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Hazard stripe signature element */
+    .stripe {
+      height: 14px;
+      background: repeating-linear-gradient(135deg, var(--yellow) 0 22px, var(--black-stripe) 22px 44px);
+    }
+
+    .stripe.thin {
+      height: 6px;
+    }
+
+    ::selection {
+      background: var(--yellow);
+      color: var(--bg-0);
+    }
+
+    /* ---------- NAV ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(21, 20, 18, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--steel-line);
+    }
+
+    nav.wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--off);
+    }
+
+    .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-name span {
+      color: var(--yellow);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 34px;
+    }
+
+    .navlinks a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--off-dim);
+      transition: color .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--yellow);
+    }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--bg-0);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-cta:hover {
+      background: var(--yellow-deep);
+    }
+
+    .burger {
+      display: none;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(180deg, rgba(21, 20, 18, 0.35) 0%, rgba(21, 20, 18, 0.35) 40%, rgba(15, 14, 13, 0.96) 92%),
+        url('https://images.unsplash.com/photo-1649829809465-d358fce60ebd?fm=jpg&q=80&w=2400&auto=format&fit=crop') center 32%/cover no-repeat;
+    }
+
+    .hero-inner {
+      width: 100%;
+      padding-bottom: 64px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 34px;
+      height: 3px;
+      background: var(--yellow);
+    }
+
+    h1.hero-title {
+      font-size: clamp(52px, 9vw, 128px);
+      color: var(--off);
+      max-width: 900px;
+    }
+
+    h1.hero-title em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+
+    .hero-sub {
+      font-family: 'Barlow', sans-serif;
+      font-size: 19px;
+      color: var(--off-dim);
+      max-width: 560px;
+      margin-top: 22px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--bg-0);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 19px 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: var(--radius);
+      border: 2px solid var(--yellow);
+      transition: all .18s;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--yellow);
+    }
+
+    .btn-ghost {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--off);
+      border-bottom: 2px solid var(--steel-line);
+      padding-bottom: 4px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .hero-stats {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(237, 232, 220, 0.15);
+      padding-top: 22px;
+      max-width: 720px;
+    }
+
+    .hero-stats div+div {
+      border-left: 1px solid rgba(237, 232, 220, 0.15);
+      padding-left: 24px;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: var(--off-dim);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ---------- SECTION generic ---------- */
+    section {
+      padding: 120px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tag::before {
+      content: '';
+      width: 26px;
+      height: 2px;
+      background: var(--yellow);
+    }
+
+    .section-title {
+      font-size: clamp(36px, 5vw, 58px);
+    }
+
+    .section-desc {
+      max-width: 420px;
+      color: var(--off-dim);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ---------- USLUGE ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--steel-line);
+      border: 1px solid var(--steel-line);
+    }
+
+    .service-card {
+      background: var(--bg-1);
+      padding: 40px 34px;
+      position: relative;
+      transition: background .2s;
+    }
+
+    .service-card:hover {
+      background: var(--bg-2);
+    }
+
+    .service-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+      margin-bottom: 26px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 27px;
+      color: var(--off);
+      margin-bottom: 14px;
+      line-height: 1.05;
+    }
+
+    .service-card p {
+      color: var(--off-dim);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .service-card .icn {
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--yellow);
+      transform: skewX(-8deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .service-card .icn svg {
+      transform: skewX(8deg);
+      width: 22px;
+      height: 22px;
+      stroke: var(--yellow);
+    }
+
+    /* ---------- MEHANIZACIJA ---------- */
+    .fleet {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--steel-line);
+      border: 1px solid var(--steel-line);
+    }
+
+    .fleet-row {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      background: var(--bg-1);
+      min-height: 340px;
+    }
+
+    .fleet-row:nth-child(even) {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .fleet-row:nth-child(even) .fleet-img {
+      order: 2;
+    }
+
+    .fleet-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .fleet-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      transition: transform .5s ease;
+    }
+
+    .fleet-row:hover .fleet-img img {
+      transform: scale(1.06);
+    }
+
+    .fleet-plate {
+      padding: 44px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .plate-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      display: inline-block;
+      padding: 4px 10px;
+      width: fit-content;
+      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .fleet-plate h3 {
+      font-size: 36px;
+      color: var(--off);
+      margin-bottom: 16px;
+    }
+
+    .fleet-plate p.desc {
+      color: var(--off-dim);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 22px 0;
+      max-width: 420px;
+    }
+
+    .spec-row {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .spec {
+      border-left: 2px solid var(--yellow);
+      padding-left: 12px;
+    }
+
+    .spec .v {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: var(--off);
+    }
+
+    .spec .l {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      color: var(--off-dim);
+      text-transform: uppercase;
+    }
+
+    /* ---------- GALERIJA ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 220px;
+      gap: 6px;
+    }
+
+    .gallery .g-item {
+      grid-column: span 1;
+      grid-row: span 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery .g-item.tall {
+      grid-row: span 2;
+    }
+
+    .gallery .g-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease, filter .4s;
+      filter: grayscale(15%) contrast(1.05);
+    }
+
+    .gallery .g-item:hover img {
+      transform: scale(1.08);
+      filter: grayscale(0%) contrast(1.1);
+    }
+
+    .g-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, transparent, rgba(10, 10, 9, 0.92));
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-size: 14px;
+      color: var(--off);
+      text-transform: uppercase;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all .25s;
+    }
+
+    .g-item:hover .g-caption {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ---------- ZASTO MI ---------- */
+    .why {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      border: 1px solid var(--steel-line);
+    }
+
+    .why-list {
+      background: var(--bg-1);
+      padding: 56px;
+    }
+
+    .why-img {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--steel-line);
+    }
+
+    .why-item:last-child {
+      border-bottom: none;
+    }
+
+    .why-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--yellow);
+      padding-top: 3px;
+      min-width: 34px;
+    }
+
+    .why-item h4 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--off);
+      margin: 0 0 6px 0;
+    }
+
+    .why-item p {
+      margin: 0;
+      color: var(--off-dim);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    /* ---------- KONTAKT ---------- */
+    .contact {
+      background: var(--bg-2);
+      border-top: 1px solid var(--steel-line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 70px;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(34px, 5vw, 52px);
+      margin-bottom: 20px;
+    }
+
+    .contact-info p.lead {
+      color: var(--off-dim);
+      font-size: 16px;
+      max-width: 440px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-top: 1px solid var(--steel-line);
+    }
+
+    .contact-line:last-of-type {
+      border-bottom: 1px solid var(--steel-line);
+    }
+
+    .contact-line .ic {
+      color: var(--yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      width: 70px;
+    }
+
+    .contact-line .val {
+      font-size: 17px;
+      color: var(--off);
+    }
+
+    .contact-line a.val:hover {
+      color: var(--yellow);
+    }
+
+    .big-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 34px;
+      background: var(--yellow);
+      color: var(--bg-0);
+      padding: 22px 30px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.02em;
+    }
+
+    .big-call:hover {
+      background: var(--yellow-deep);
+    }
+
+    .form-panel {
+      background: var(--bg-1);
+      border: 1px solid var(--steel-line);
+      padding: 40px;
+    }
+
+    .form-panel h3 {
+      font-size: 26px;
+      margin-bottom: 22px;
+      color: var(--off);
+    }
+
+    .form-panel label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: var(--off-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      margin-top: 18px;
+    }
+
+    .form-panel label:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-panel input,
+    .form-panel textarea {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--steel-line);
+      color: var(--off);
+      padding: 13px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      border-radius: var(--radius);
+    }
+
+    .form-panel input:focus,
+    .form-panel textarea:focus {
+      outline: 2px solid var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .form-panel button {
+      margin-top: 26px;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--bg-0);
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px;
+      cursor: pointer;
+    }
+
+    .form-panel button:hover {
+      background: var(--yellow-deep);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--bg-0);
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      color: var(--off-dim);
+      font-size: 13.5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:900px) {
+      .navlinks {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fleet-row,
+      .fleet-row:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .fleet-row:nth-child(even) .fleet-img {
+        order: 0;
+      }
+
+      .fleet-img {
+        min-height: 220px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+      }
+
+      .gallery .g-item.wide {
+        grid-column: span 2;
+      }
+
+      .why {
+        grid-template-columns: 1fr;
+      }
+
+      .why-img {
+        min-height: 260px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .hero-stats div+div {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(237, 232, 220, 0.15);
+        padding-top: 14px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="wrap">
+      <div class="brand">
+        <img class="brand-logo" src="../logo/k2_logo.jpg" alt="K2 Transkop logo">
+        <div class="brand-name">TRANS<span>KOP</span></div>
+      </div>
+      <div class="navlinks">
+        <a href="#usluge">Usluge</a>
+        <a href="#mehanizacija">Mehanizacija</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#zasto-mi">Zašto mi</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <a class="nav-cta" href="tel:+381600000000">☎ Pozovite odmah</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="pocetna">
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow">K2 Transkop · Iskopi i zemljani radovi</div>
+      <h1 class="hero-title">Teren ne pita.<br><em>Mi odgovaramo.</em></h1>
+      <p class="hero-sub">Sopstveni bageri i kamioni, iskusni rukovaoci i planiranje bez improvizacije — od prvog iskopa
+        do poslednjeg tovara zemlje sa gradilišta.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="tel:+381600000000">☎ Pozovite odmah</a>
+        <a class="btn-ghost" href="#usluge">Pogledajte usluge</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Godina na terenu</div>
+        </div>
+        <div>
+          <div class="stat-num">8</div>
+          <div class="stat-label">Mašina u voznom parku</div>
+        </div>
+        <div>
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Dostupnost za hitne radove</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- USLUGE -->
+  <section id="usluge">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="tag">Šifarnik usluga</div>
+          <h2 class="section-title">Šta radimo</h2>
+        </div>
+        <p class="section-desc">Od prvog otkopa do poslednjeg kamiona šuta — pokrivamo ceo zemljani deo vašeg
+          gradilišta, bez podizvođača.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-code">OP–01 / ISKOP</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 21l6-6M13 3l8 8-8 4-4-4 4-8z" />
+              <path d="M9 15l-2 2" />
+            </svg></div>
+          <h3>Iskopi temelja i instalacija</h3>
+          <p>Precizni iskopi za temelje, kanalizaciju i instalacione rovove, prilagođeni svakom tipu tla i pristupu
+            gradilištu.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-code">OP–02 / ZEMLJA</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 18h18M3 14l4-6 4 3 5-8 5 11" />
+            </svg></div>
+          <h3>Zemljani radovi i niveliranje</h3>
+          <p>Grubo i fino niveliranje terena, nasipanje i planiranje placeva pre početka gradnje ili asfaltiranja.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-code">OP–03 / PREVOZ</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="1" y="7" width="14" height="10" rx="1" />
+              <path d="M15 10h4l3 3v4h-7z" />
+              <circle cx="6" cy="19" r="2" />
+              <circle cx="18" cy="19" r="2" />
+            </svg></div>
+          <h3>Prevoz materijala</h3>
+          <p>Transport zemlje, šljunka, peska i građevinskog šuta kamionima kiperima, po dogovorenoj dinamici isporuke.
+          </p>
+        </div>
+        <div class="service-card">
+          <span class="service-code">OP–04 / RUŠENJE</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 21h18M6 21V10l6-4 6 4v11M9 21v-6h6v6" />
+            </svg></div>
+          <h3>Rušenje i priprema terena</h3>
+          <p>Uklanjanje objekata, panjeva i prepreka, čišćenje parcele i priprema terena pre početka radova.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-code">OP–05 / NAJAM</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg></div>
+          <h3>Najam mehanizacije sa rukovaocem</h3>
+          <p>Bageri i kamioni na dan, nedelju ili ceo projekat — uvek sa iskusnim, sertifikovanim rukovaocem.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-code">OP–06 / PLAN</span>
+          <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 4h16v16H4z" />
+              <path d="M4 9h16M9 4v16" />
+            </svg></div>
+          <h3>Planiranje i izlazak na teren</h3>
+          <p>Besplatan obilazak lokacije, procena obima radova i realan rok pre nego što mašina uopšte krene.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEHANIZACIJA -->
+  <section id="mehanizacija" style="background:var(--bg-1);">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="tag">Vozni park</div>
+          <h2 class="section-title">Naša mehanizacija</h2>
+        </div>
+        <p class="section-desc">Sopstvene mašine, redovno održavane — bez čekanja na podizvođače ili iznajmljenu opremu.
+        </p>
+      </div>
+
+      <div class="fleet">
+        <div class="fleet-row">
+          <div class="fleet-img">
+            <img
+              src="https://images.unsplash.com/photo-1751054770504-c69daeec4721?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+              alt="Gusenični bager na iskopu">
+          </div>
+          <div class="fleet-plate">
+            <span class="plate-id">JEDINICA 01 · GUSENIČAR</span>
+            <h3>Bager gusenjar 20T</h3>
+            <p class="desc">Osnovna mašina za dublje iskope i teže terene — stabilna, snažna, sa velikim opsegom kašika
+              za različite tipove tla.</p>
+            <div class="spec-row">
+              <div class="spec">
+                <div class="v">6.5 m</div>
+                <div class="l">Dubina iskopa</div>
+              </div>
+              <div class="spec">
+                <div class="v">1.2 m³</div>
+                <div class="l">Zapremina kašike</div>
+              </div>
+              <div class="spec">
+                <div class="v">20 t</div>
+                <div class="l">Radna masa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-row">
+          <div class="fleet-img">
+            <img
+              src="https://images.unsplash.com/photo-1752342625685-bc342beb248e?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+              alt="Manji bager za uže gradilište">
+          </div>
+          <div class="fleet-plate">
+            <span class="plate-id">JEDINICA 02 · MINI BAGER</span>
+            <h3>Mini bager za uska gradilišta</h3>
+            <p class="desc">Za dvorišta, uske prilaze i radove u blizini objekata — gde veća mehanizacija ne može da
+              priđe.</p>
+            <div class="spec-row">
+              <div class="spec">
+                <div class="v">1.3 m</div>
+                <div class="l">Širina mašine</div>
+              </div>
+              <div class="spec">
+                <div class="v">2.8 m</div>
+                <div class="l">Dubina iskopa</div>
+              </div>
+              <div class="spec">
+                <div class="v">3.5 t</div>
+                <div class="l">Radna masa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-row">
+          <div class="fleet-img">
+            <img
+              src="https://images.unsplash.com/photo-1746349086423-06ea6b4d73f7?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+              alt="Kamion kiper na utovaru">
+          </div>
+          <div class="fleet-plate">
+            <span class="plate-id">JEDINICA 03 · KIPER 6×4</span>
+            <h3>Kamion kiper</h3>
+            <p class="desc">Za prevoz zemlje, šljunka i šuta na relaciji gradilište–deponija, sa tovarnim prostorom
+              prilagođenim gradskim i vangradskim putevima.</p>
+            <div class="spec-row">
+              <div class="spec">
+                <div class="v">16 t</div>
+                <div class="l">Nosivost</div>
+              </div>
+              <div class="spec">
+                <div class="v">10 m³</div>
+                <div class="l">Zapremina sanduka</div>
+              </div>
+              <div class="spec">
+                <div class="v">6×4</div>
+                <div class="l">Pogon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet-row">
+          <div class="fleet-img">
+            <img
+              src="https://images.unsplash.com/photo-1723369962510-e1bf627435e2?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+              alt="Vozni park kamiona">
+          </div>
+          <div class="fleet-plate">
+            <span class="plate-id">JEDINICA 04–05 · REZERVA</span>
+            <h3>Dodatni kiperi za veće projekte</h3>
+            <p class="desc">Kada obim posla to zahteva, uvodimo dodatna vozila kako bi se dinamika iznošenja materijala
+              prilagodila roku gradnje.</p>
+            <div class="spec-row">
+              <div class="spec">
+                <div class="v">2</div>
+                <div class="l">Dodatna vozila</div>
+              </div>
+              <div class="spec">
+                <div class="v">32 t</div>
+                <div class="l">Ukupna nosivost</div>
+              </div>
+              <div class="spec">
+                <div class="v">1 dan</div>
+                <div class="l">Vreme angažovanja</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIJA -->
+  <section id="galerija">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="tag">Sa terena</div>
+          <h2 class="section-title">Galerija radova</h2>
+        </div>
+        <p class="section-desc">Iskopi, transport i završeni radovi — direktno sa naših gradilišta.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="g-item wide tall">
+          <img
+            src="https://images.unsplash.com/photo-1649829809465-d358fce60ebd?fm=jpg&q=80&w=1400&auto=format&fit=crop"
+            alt="Bager na terenu">
+          <div class="g-caption">Iskop na terenu · Gusenjar 20T</div>
+        </div>
+        <div class="g-item">
+          <img src="https://images.unsplash.com/photo-1751054770504-c69daeec4721?fm=jpg&q=80&w=900&auto=format&fit=crop"
+            alt="Utovar zemlje">
+          <div class="g-caption">Utovar zemlje</div>
+        </div>
+        <div class="g-item">
+          <img src="https://images.unsplash.com/photo-1746349086423-06ea6b4d73f7?fm=jpg&q=80&w=900&auto=format&fit=crop"
+            alt="Kiper na utovaru">
+          <div class="g-caption">Kiper na utovaru</div>
+        </div>
+        <div class="g-item wide">
+          <img
+            src="https://images.unsplash.com/photo-1723369962510-e1bf627435e2?fm=jpg&q=80&w=1400&auto=format&fit=crop"
+            alt="Vozni park kamiona">
+          <div class="g-caption">Vozni park spreman za polazak</div>
+        </div>
+        <div class="g-item">
+          <img src="https://images.unsplash.com/photo-1752342625685-bc342beb248e?fm=jpg&q=80&w=900&auto=format&fit=crop"
+            alt="Iskop na gradilištu">
+          <div class="g-caption">Iskop temelja</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe thin"></div>
+
+  <!-- ZASTO MI -->
+  <section id="zasto-mi" style="background:var(--bg-1); padding-top:100px; padding-bottom:100px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="tag">Poverenje na terenu</div>
+          <h2 class="section-title">Zašto izabrati nas</h2>
+        </div>
+      </div>
+
+      <div class="why">
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div>
+              <h4>Sopstvena mehanizacija</h4>
+              <p>Ne čekamo podizvođače — bageri i kamioni su naši, redovno servisirani i uvek spremni za izlazak.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div>
+              <h4>Iskusni rukovaoci</h4>
+              <p>Svaku mašinu vodi operater sa dugogodišnjim iskustvom na sličnim terenima i tipovima radova.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div>
+              <h4>Poštovanje rokova</h4>
+              <p>Dinamiku radova dogovaramo unapred i držimo je se — bez iznenađenja usred gradilišta.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div>
+              <h4>Rad na svim vrstama terena</h4>
+              <p>Od uskih gradskih parcela do otvorenih terena van grada — prilagođavamo mašinu uslovima, ne obrnuto.
+              </p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">05</div>
+            <div>
+              <h4>Jasan dogovor, jasna cena</h4>
+              <p>Pre početka radova znate obim posla, rok i cenu — bez skrivenih troškova naknadno.</p>
+            </div>
+          </div>
+        </div>
+        <div class="why-img">
+          <img
+            src="https://images.unsplash.com/photo-1746349086423-06ea6b4d73f7?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+            alt="Kamion na terenu">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="tag">Zakažite izlazak na teren</div>
+        <h2>Javite nam gde<br>kopamo sledeće.</h2>
+        <p class="lead">Pozovite direktno ili pošaljite upit — javljamo se isti dan sa procenom obima radova i terminom
+          izlaska na lokaciju.</p>
+
+        <div class="contact-line">
+          <div class="ic">TEL</div>
+          <a class="val" href="tel:+381600000000">060 000 0000</a>
+        </div>
+        <div class="contact-line">
+          <div class="ic">MAIL</div>
+          <a class="val" href="mailto:info@k2transkop.rs">info@k2transkop.rs</a>
+        </div>
+        <div class="contact-line">
+          <div class="ic">TEREN</div>
+          <span class="val">Beograd i okolina, izlazak na dogovor</span>
+        </div>
+        <div class="contact-line">
+          <div class="ic">RADNO</div>
+          <span class="val">Pon–Sub 07–19h · hitni radovi 24/7</span>
+        </div>
+
+        <a class="big-call" href="tel:+381600000000">☎ 060 000 0000</a>
+      </div>
+
+      <div class="form-panel">
+        <h3>Pošaljite upit</h3>
+        <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Poslato ✓';">
+          <label for="ime">Ime i prezime</label>
+          <input id="ime" type="text" placeholder="Vaše ime" required>
+          <label for="tel">Telefon</label>
+          <input id="tel" type="tel" placeholder="06X XXX XXXX" required>
+          <label for="poruka">Opis posla</label>
+          <textarea id="poruka" rows="4" placeholder="Lokacija, vrsta radova, okvirni rok..."></textarea>
+          <button type="submit">Pošaljite upit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> K2 Transkop — Iskopi, zemljani radovi i prevoz materijala.</p>
+      <p>Izrada bagera i kamiona kojima verujete.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>

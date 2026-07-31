@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K2 Transkop — Građevinske usluge i transport</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        k2: {
+                            blue: '#1d4ed8',
+                            beige: '#B7A389',
+                            dark: '#1C1B16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animated gradient blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            border-radius: 50%;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.15), transparent 70%);
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(183, 163, 137, 0.2), transparent 70%);
+            bottom: 10%;
+            left: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.1), transparent 70%);
+            top: 40%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delays */
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* 3D Card tilt */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+        }
+
+        .tilt-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 25px 50px -12px rgba(28, 27, 22, 0.15);
+        }
+
+        /* Image zoom */
+        .img-zoom {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .group:hover .img-zoom {
+            transform: scale(1.08);
+        }
+
+        /* Clip path reveal */
+        .clip-reveal {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .clip-reveal.visible {
+            clip-path: inset(0 0% 0 0);
+        }
+
+        /* Counter animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Nav shrink */
+        .nav-scrolled {
+            height: 64px !important;
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Lightbox */
+        #lightbox {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        #lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #lightbox img {
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #lightbox.active img {
+            transform: scale(1);
+        }
+
+        /* Smooth underline hover */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1d4ed8;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Button shine effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #B7A389;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1C1B16;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-k2-dark font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 w-full bg-white/80 backdrop-blur-xl z-50 border-b border-slate-100 transition-all duration-500 h-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center justify-between">
+            <a href="#" class="flex items-center group">
+                <img src="../logo/k2_logo.jpg" alt="K2 Transkop"
+                    class="h-10 w-auto transition-transform duration-300 group-hover:scale-105">
+            </a>
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium text-slate-600">
+                <a href="#usluge" class="nav-link hover:text-k2-blue transition-colors">Usluge</a>
+                <a href="#mehanizacija" class="nav-link hover:text-k2-blue transition-colors">Mehanizacija</a>
+                <a href="#galerija" class="nav-link hover:text-k2-blue transition-colors">Galerija</a>
+                <a href="#o-nama" class="nav-link hover:text-k2-blue transition-colors">O nama</a>
+                <a href="#kontakt"
+                    class="px-6 py-2.5 bg-k2-dark text-white rounded-full hover:bg-k2-blue transition-all duration-300 btn-shine shadow-lg shadow-k2-dark/10 hover:shadow-k2-blue/20 hover:-translate-y-0.5">
+                    Kontakt
+                </a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-k2-dark transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 px-6 py-6 space-y-4">
+            <a href="#usluge" class="block text-slate-600 hover:text-k2-blue font-medium text-lg">Usluge</a>
+            <a href="#mehanizacija" class="block text-slate-600 hover:text-k2-blue font-medium text-lg">Mehanizacija</a>
+            <a href="#galerija" class="block text-slate-600 hover:text-k2-blue font-medium text-lg">Galerija</a>
+            <a href="#o-nama" class="block text-slate-600 hover:text-k2-blue font-medium text-lg">O nama</a>
+            <a href="#kontakt" class="block text-k2-blue font-bold text-lg">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-4xl">
+                <p class="text-k2-blue font-semibold tracking-widest uppercase text-sm mb-8 reveal stagger-1">
+                    Građevinske usluge i transport
+                </p>
+                <h1
+                    class="text-6xl lg:text-8xl font-black tracking-tight text-k2-dark leading-[0.95] mb-8 reveal stagger-2">
+                    Gradimo<br>
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-k2-blue to-k2-beige">pouzdanost,</span><br>
+                    transportujemo<br>vašu viziju.
+                </h1>
+                <p class="text-xl lg:text-2xl text-slate-500 leading-relaxed max-w-2xl mb-12 reveal stagger-3">
+                    K2 Transkop je vaš partner za profesionalne građevinske radove i transport.
+                    Radimo precizno, efikasno i uvek na vreme.
+                </p>
+                <div class="flex flex-wrap gap-5 reveal stagger-4">
+                    <a href="#kontakt"
+                        class="px-10 py-5 bg-k2-dark text-white font-bold rounded-full hover:bg-k2-blue transition-all duration-300 shadow-2xl shadow-k2-dark/20 hover:shadow-k2-blue/30 hover:-translate-y-1 btn-shine text-lg">
+                        Zatražite ponudu
+                    </a>
+                    <a href="#galerija"
+                        class="px-10 py-5 border-2 border-slate-200 text-slate-700 font-bold rounded-full hover:border-k2-blue hover:text-k2-blue transition-all duration-300 hover:-translate-y-1 text-lg group flex items-center gap-2">
+                        Pogledajte radove
+                        <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div
+            class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 animate-bounce">
+            <span class="text-xs uppercase tracking-widest">Skrolujte</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="usluge" class="py-32 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-24 reveal">
+                <p class="text-k2-blue font-semibold tracking-widest uppercase text-sm mb-4">Šta nudimo</p>
+                <h2 class="text-5xl lg:text-6xl font-black tracking-tight text-k2-dark mb-8">Kompletne građevinske
+                    usluge</h2>
+                <p class="text-xl text-slate-500 leading-relaxed">Pružamo širok spektar usluga — od priprema terena do
+                    finalnih završnih radova.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-1">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Zemljani radovi</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Iskop, nasip, nivelacija i priprema terena za
+                        građevinske projekte svih obima.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-2">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Transport materijala</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Pouzdan prevoz građevinskog materijala, šljunka,
+                        peska i opreme na lokaciju.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-3">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Izgradnja objekata</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Građevinski radovi na izgradnji stambenih,
+                        poslovnih i industrijskih objekata.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-4">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Hidroizolacija</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Profesionalna zaštita objekata od vlage i vode —
+                        dugoročna rešenja i garancija.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-5">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Asfaltiranje</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Asfaltiranje puteva, parkinga i dvorišta —
+                        kvalitetna izrada i dug vek trajanja.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="tilt-card group bg-white rounded-3xl p-10 border border-slate-100 reveal stagger-6">
+                    <div
+                        class="w-16 h-16 bg-k2-beige/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-k2-blue transition-all duration-500">
+                        <svg class="w-8 h-8 text-k2-blue group-hover:text-white transition-colors duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-k2-dark mb-4">Održavanje</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Redovno održavanje građevinskih objekata, puteva i
+                        infrastrukture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanization -->
+    <section id="mehanizacija" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-20 reveal">
+                <div class="max-w-2xl">
+                    <p class="text-k2-blue font-semibold tracking-widest uppercase text-sm mb-4">Naša mehanizacija</p>
+                    <h2 class="text-5xl lg:text-6xl font-black tracking-tight text-k2-dark mb-6">Savremena oprema</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed">Posedujemo širok spektar građevinske mehanizacije,
+                        redovno održavane i spremne za rad.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group relative overflow-hidden rounded-3xl bg-slate-100 aspect-[3/4] reveal stagger-1 cursor-pointer"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&h=800&fit=crop"
+                        alt="Bager" class="absolute inset-0 w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-k2-dark via-k2-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-2xl font-bold text-white mb-2">Bageri</h3>
+                        <p
+                            class="text-k2-beige text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            Iskop i nivelacija</p>
+                    </div>
+                    <div
+                        class="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-75 group-hover:scale-100">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl bg-slate-100 aspect-[3/4] reveal stagger-2 cursor-pointer"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=800&fit=crop"
+                        alt="Buldozer" class="absolute inset-0 w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-k2-dark via-k2-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-2xl font-bold text-white mb-2">Buldozeri</h3>
+                        <p
+                            class="text-k2-beige text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            Terenske pripreme</p>
+                    </div>
+                    <div
+                        class="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-75 group-hover:scale-100">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl bg-slate-100 aspect-[3/4] reveal stagger-3 cursor-pointer"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1605152276897-4f618f831968?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?w=600&h=800&fit=crop"
+                        alt="Kamion" class="absolute inset-0 w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-k2-dark via-k2-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-2xl font-bold text-white mb-2">Kiperi</h3>
+                        <p
+                            class="text-k2-beige text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            Transport materijala</p>
+                    </div>
+                    <div
+                        class="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-75 group-hover:scale-100">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl bg-slate-100 aspect-[3/4] reveal stagger-4 cursor-pointer"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=1200')">
+                    <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=800&fit=crop"
+                        alt="Valjak" class="absolute inset-0 w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-k2-dark via-k2-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <h3 class="text-2xl font-bold text-white mb-2">Valjci</h3>
+                        <p
+                            class="text-k2-beige text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            Asfaltiranje i kompakcija</p>
+                    </div>
+                    <div
+                        class="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-75 group-hover:scale-100">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="galerija" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <p class="text-k2-blue font-semibold tracking-widest uppercase text-sm mb-4">Naši projekti</p>
+                <h2 class="text-5xl lg:text-6xl font-black tracking-tight text-k2-dark mb-8">Galerija radova</h2>
+                <p class="text-xl text-slate-500 leading-relaxed">Pogledajte deo naših realizovanih projekata i uverite
+                    se u kvalitet našeg rada.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-3xl aspect-[4/3] cursor-pointer reveal stagger-1"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600')">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=600&fit=crop"
+                        alt="Projekat 1" class="w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-k2-dark/0 group-hover:bg-k2-dark/50 transition-all duration-500 flex items-center justify-center">
+                        <span
+                            class="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">Zemljani
+                            radovi</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl aspect-[4/3] cursor-pointer lg:row-span-2 reveal stagger-2"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600')">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&h=1200&fit=crop"
+                        alt="Projekat 2" class="w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-k2-dark/0 group-hover:bg-k2-dark/50 transition-all duration-500 flex items-center justify-center">
+                        <span
+                            class="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">Izgradnja
+                            objekta</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl aspect-[4/3] cursor-pointer reveal stagger-3"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1590644365607-1c5a519e7b37?w=1600')">
+                    <img src="https://images.unsplash.com/photo-1590644365607-1c5a519e7b37?w=800&h=600&fit=crop"
+                        alt="Projekat 3" class="w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-k2-dark/0 group-hover:bg-k2-dark/50 transition-all duration-500 flex items-center justify-center">
+                        <span
+                            class="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">Asfaltiranje</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl aspect-[4/3] cursor-pointer reveal stagger-4"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600')">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop"
+                        alt="Projekat 4" class="w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-k2-dark/0 group-hover:bg-k2-dark/50 transition-all duration-500 flex items-center justify-center">
+                        <span
+                            class="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">Stambeni
+                            kompleks</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-3xl aspect-[4/3] cursor-pointer reveal stagger-5"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1600')">
+                    <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&h=600&fit=crop"
+                        alt="Projekat 5" class="w-full h-full object-cover img-zoom">
+                    <div
+                        class="absolute inset-0 bg-k2-dark/0 group-hover:bg-k2-dark/50 transition-all duration-500 flex items-center justify-center">
+                        <span
+                            class="text-white font-bold text-xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">Hidroizolacija</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="o-nama" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative reveal-left">
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-k2-beige/20 rounded-3xl -z-10"></div>
+                    <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-k2-blue/10 rounded-3xl -z-10"></div>
+                    <div class="clip-reveal rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=600&fit=crop"
+                            alt="K2 Transkop tim" class="w-full object-cover aspect-[4/3]">
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <p class="text-k2-blue font-semibold tracking-widest uppercase text-sm mb-4">O nama</p>
+                    <h2 class="text-5xl lg:text-6xl font-black tracking-tight text-k2-dark mb-8">Pouzdan partner</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-6">
+                        K2 Transkop je građevinska firma sa dugogodišnjim iskustvom u izvođenju građevinskih radova i
+                        transportu.
+                        Specijalizovani smo za zemljane radove, izgradnju objekata, asfaltiranje i transport materijala.
+                    </p>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-16">
+                        Naš tim čine stručnjaci sa bogatim iskustvom, a savremena mehanizacija omogućava nam da završimo
+                        poslove efikasno, kvalitetno i u dogovorenom roku.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="text-center lg:text-left">
+                            <p class="counter text-5xl font-black text-k2-blue mb-2" data-target="15">0</p>
+                            <p class="text-sm text-slate-500 font-semibold uppercase tracking-wider">Godina iskustva</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="counter text-5xl font-black text-k2-blue mb-2" data-target="200">0</p>
+                            <p class="text-sm text-slate-500 font-semibold uppercase tracking-wider">Projekata</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="counter text-5xl font-black text-k2-blue mb-2" data-target="50">0</p>
+                            <p class="text-sm text-slate-500 font-semibold uppercase tracking-wider">Mašina</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontakt" class="py-32 bg-k2-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-k2-blue/5 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div class="reveal">
+                    <p class="text-k2-beige font-semibold tracking-widest uppercase text-sm mb-4">Kontakt</p>
+                    <h2 class="text-5xl lg:text-6xl font-black tracking-tight mb-8">Stupite u kontakt</h2>
+                    <p class="text-xl text-slate-400 leading-relaxed mb-16">
+                        Imate projekat na umu? Kontaktirajte nas za besplatnu procenu i ponudu.
+                        Odgovaramo brzo i profesionalno.
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6 group">
+                            <div
+                                class="w-14 h-14 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-k2-blue group-hover:border-k2-blue transition-all duration-500">
+                                <svg class="w-6 h-6 text-k2-beige group-hover:text-white transition-colors" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white text-lg mb-1">Telefon</p>
+                                <p class="text-slate-400 text-lg hover:text-k2-beige transition-colors cursor-pointer">
+                                    +381 64 123 4567</p>
+                                <p class="text-slate-400 text-lg hover:text-k2-beige transition-colors cursor-pointer">
+                                    +381 11 123 4567</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6 group">
+                            <div
+                                class="w-14 h-14 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-k2-blue group-hover:border-k2-blue transition-all duration-500">
+                                <svg class="w-6 h-6 text-k2-beige group-hover:text-white transition-colors" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white text-lg mb-1">Email</p>
+                                <p class="text-slate-400 text-lg hover:text-k2-beige transition-colors cursor-pointer">
+                                    info@k2transkop.rs</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6 group">
+                            <div
+                                class="w-14 h-14 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-k2-blue group-hover:border-k2-blue transition-all duration-500">
+                                <svg class="w-6 h-6 text-k2-beige group-hover:text-white transition-colors" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white text-lg mb-1">Adresa</p>
+                                <p class="text-slate-400 text-lg">Beograd, Srbija</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 lg:p-12 reveal-scale">
+                    <h3 class="text-3xl font-bold text-white mb-8">Pošaljite upit</h3>
+                    <form class="space-y-6"
+                        onsubmit="event.preventDefault(); alert('Hvala na upitu! Kontaktiraćemo vas uskoro.');">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Ime i prezime</label>
+                                <input type="text" required
+                                    class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-k2-blue focus:border-transparent transition-all"
+                                    placeholder="Vaše ime">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Telefon</label>
+                                <input type="tel" required
+                                    class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-k2-blue focus:border-transparent transition-all"
+                                    placeholder="Vaš broj telefona">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                            <input type="email" required
+                                class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-k2-blue focus:border-transparent transition-all"
+                                placeholder="vas@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Vrsta usluge</label>
+                            <select
+                                class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-k2-blue focus:border-transparent transition-all">
+                                <option class="bg-k2-dark">Izaberite uslugu</option>
+                                <option class="bg-k2-dark">Zemljani radovi</option>
+                                <option class="bg-k2-dark">Transport materijala</option>
+                                <option class="bg-k2-dark">Izgradnja objekata</option>
+                                <option class="bg-k2-dark">Asfaltiranje</option>
+                                <option class="bg-k2-dark">Hidroizolacija</option>
+                                <option class="bg-k2-dark">Drugo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Poruka</label>
+                            <textarea rows="4"
+                                class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-k2-blue focus:border-transparent transition-all resize-none"
+                                placeholder="Opišite vaš projekat..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-5 bg-k2-blue text-white font-bold rounded-xl hover:bg-blue-600 transition-all duration-300 shadow-lg shadow-k2-blue/25 hover:shadow-k2-blue/40 hover:-translate-y-0.5 btn-shine text-lg">
+                            Pošaljite upit
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <img src="../logo/k2_logo.jpg" alt="K2 Transkop" class="h-8 w-auto opacity-80">
+                <p class="text-slate-600 text-sm">© 2026 K2 Transkop. Sva prava zadržana.</p>
+            </div>
+            <div class="flex items-center gap-8 text-sm text-slate-600">
+                <a href="#" class="hover:text-k2-beige transition-colors">Politika privatnosti</a>
+                <a href="#" class="hover:text-k2-beige transition-colors">Uslovi korišćenja</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-8"
+        onclick="closeLightbox()">
+        <button class="absolute top-8 right-8 text-white/60 hover:text-white transition-colors">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Puna veličina"
+            class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <script>
+        // Mobile menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar shrink on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-scale, .clip-reveal').forEach(el => observer.observe(el));
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const update = () => {
+                            current += step;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current) + '+';
+                                requestAnimationFrame(update);
+                            } else {
+                                counter.textContent = target + '+';
+                            }
+                        };
+                        update();
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const aboutSection = document.querySelector('#o-nama');
+        if (aboutSection) counterObserver.observe(aboutSection);
+
+        // Lightbox
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+
+</html>

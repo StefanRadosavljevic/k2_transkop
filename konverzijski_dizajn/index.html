@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K2 Transkop — Iskopi, rušenje i prevoz materijala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0c0c0c;
+            --ink-2: #161616;
+            --bronze: #b8935f;
+            --bronze-deep: #7a5c38;
+            --bronze-light: #e0c69c;
+            --paper: #f7f4ee;
+            --paper-2: #efe9dc;
+            --line: #dcd5c6;
+            --steel: #57503f;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.55;
+            padding-bottom: 70px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* poster display type */
+        .display {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            line-height: 0.92;
+            letter-spacing: 0.005em;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* signature: marker-highlight under key words */
+        .mark {
+            position: relative;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .mark::before {
+            content: "";
+            position: absolute;
+            left: -4px;
+            right: -4px;
+            bottom: 0.06em;
+            height: 0.42em;
+            background: var(--bronze);
+            z-index: -1;
+            transform: skewX(-6deg);
+        }
+
+        /* K2 watermark motif — reused brand glyph */
+        .k2-mark {
+            font-family: 'Anton', sans-serif;
+            position: absolute;
+            font-size: clamp(140px, 22vw, 280px);
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        section,
+        header {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--bronze-deep);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .eyebrow.on-dark {
+            color: var(--bronze);
+        }
+
+        .eyebrow::before {
+            content: "K2 /";
+            opacity: 0.7;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--ink);
+            border-bottom: 2px solid var(--bronze);
+        }
+
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 9px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-inner img {
+            height: 38px;
+        }
+
+        .topbar-call {
+            font-family: 'Inter';
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--ink);
+            background: var(--bronze);
+            padding: 9px 16px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topbar-call svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        @media(min-width:900px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 1fr;
+                align-items: stretch;
+            }
+        }
+
+        .hero-copy {
+            padding: 54px 24px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7.2vw, 64px);
+            color: var(--white);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 .mark {
+            color: var(--ink);
+        }
+
+        .hero p.lead {
+            font-size: 16.5px;
+            color: #cfc9ba;
+            max-width: 460px;
+            margin-bottom: 28px;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            font-family: 'Inter';
+            font-weight: 800;
+            font-size: 16.5px;
+            background: var(--bronze);
+            color: var(--ink);
+            padding: 16px 24px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .btn-secondary {
+            font-family: 'Inter';
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--paper);
+            border: 1.5px solid #4a4638;
+            padding: 15px 20px;
+            border-radius: 2px;
+        }
+
+        .hero-photo {
+            position: relative;
+            min-height: 260px;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            filter: grayscale(0.55) contrast(1.08) brightness(0.85) sepia(0.18);
+        }
+
+        .hero-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 12, 12, 0.05), rgba(12, 12, 12, 0.55));
+        }
+
+        @media(min-width:900px) {
+            .hero-photo::after {
+                background: linear-gradient(90deg, rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.05));
+            }
+        }
+
+        /* ===== SECTION GENERIC ===== */
+        section {
+            padding: 56px 0;
+        }
+
+        .section-head {
+            max-width: 600px;
+            margin-bottom: 32px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(28px, 5.2vw, 42px);
+        }
+
+        /* ===== USLUGE ===== */
+        .services {
+            background: var(--paper);
+        }
+
+        .service-list {
+            border-top: 2px solid var(--ink);
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 52px 1fr;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: baseline;
+        }
+
+        .service-row .n {
+            font-family: 'Space Mono';
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--bronze-deep);
+        }
+
+        .service-row h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .service-row p {
+            font-size: 14px;
+            color: var(--steel);
+            max-width: 520px;
+        }
+
+        /* ===== MASINE (photo duotone cards) ===== */
+        .machines {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .machines .k2-mark {
+            top: -30px;
+            right: -10px;
+        }
+
+        .machine-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media(min-width:760px) {
+            .machine-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .machine-card {
+            background: var(--ink-2);
+        }
+
+        .machine-photo {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .machine-photo img {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(0.6) sepia(0.2) contrast(1.05);
+        }
+
+        .machine-body {
+            padding: 22px 22px 26px;
+        }
+
+        .machine-body .tag {
+            font-family: 'Space Mono';
+            font-size: 11px;
+            color: var(--bronze);
+            letter-spacing: 0.1em;
+        }
+
+        .machine-body h3 {
+            font-size: 22px;
+            margin: 6px 0 8px;
+            font-family: 'Anton';
+            text-transform: uppercase;
+        }
+
+        .machine-body p {
+            font-size: 14px;
+            color: #c9c3b3;
+            margin-bottom: 14px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #322e22;
+            padding: 8px 0;
+            font-size: 12.5px;
+        }
+
+        .spec-row span:first-child {
+            color: #a89f8c;
+            font-family: 'Space Mono';
+        }
+
+        .spec-row b {
+            color: var(--white);
+        }
+
+        /* ===== GALERIJA (masonry-ish photo grid) ===== */
+        .gallery {
+            background: var(--paper-2);
+        }
+
+        .gal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media(min-width:700px) {
+            .gal-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-auto-rows: 150px;
+            }
+
+            .gal-grid a:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .gal-grid a:nth-child(4) {
+                grid-column: span 2;
+            }
+        }
+
+        .gal-grid a {
+            display: block;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1/1;
+        }
+
+        @media(min-width:700px) {
+            .gal-grid a {
+                aspect-ratio: auto;
+            }
+        }
+
+        .gal-grid img {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(0.45) sepia(0.15) contrast(1.05);
+        }
+
+        .gal-tag {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            font-family: 'Space Mono';
+            font-size: 10.5px;
+            color: #fff;
+            background: rgba(12, 12, 12, 0.55);
+            padding: 4px 8px;
+        }
+
+        /* ===== PREDNOSTI ===== */
+        .adv {
+            background: var(--paper);
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            border-top: 2px solid var(--ink);
+        }
+
+        @media(min-width:640px) {
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(min-width:960px) {
+            .adv-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .adv-item {
+            padding: 22px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        @media(min-width:640px) {
+            .adv-item {
+                border-right: 1px solid var(--line);
+            }
+        }
+
+        .adv-item h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .adv-item p {
+            font-size: 13.5px;
+            color: var(--steel);
+        }
+
+        /* ===== KONTAKT ===== */
+        .contact {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .contact .k2-mark {
+            bottom: -40px;
+            left: -20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media(min-width:760px) {
+            .contact-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+        }
+
+        .contact h2 {
+            font-size: clamp(28px, 5.5vw, 44px);
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .contact p.sub {
+            color: #c9c3b3;
+            max-width: 440px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        .contact-call-big {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bronze);
+            color: var(--ink);
+            padding: 20px 26px;
+            border-radius: 2px;
+            font-family: 'Anton';
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .contact-call-big svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-card {
+            background: var(--ink-2);
+            border: 1px solid #2a271c;
+            padding: 22px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Space Mono';
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--bronze);
+            margin-bottom: 14px;
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #2a271c;
+            font-size: 14px;
+        }
+
+        .contact-row:last-child {
+            border-bottom: none;
+        }
+
+        .contact-row span:first-child {
+            color: #a89f8c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--steel);
+            background: var(--paper-2);
+        }
+
+        /* ===== STICKY MOBILE CALL BAR ===== */
+        .sticky-call {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            background: var(--bronze);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .sticky-call a {
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 16.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sticky-call svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        @media(min-width:860px) {
+            .sticky-call {
+                display: none;
+            }
+
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="topbar-inner">
+            <img src="../logo/k2_logo.jpg" alt="K2 Transkop logo">
+            <a href="tel:+381600000000" class="topbar-call">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                [UNESI BROJ]
+            </a>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow on-dark">TEŠKA MEHANIZACIJA</div>
+                <h1 class="display">Iskopi, rušenje<br>i <span class="mark">prevoz</span><br>materijala</h1>
+                <p class="lead">Sopstveni bageri i kamioni. Pozovi i dogovaramo izlazak na teren isti dan — iskop,
+                    rušenje, prevoz šljunka, peska, zemlje i šuta.</p>
+                <div class="cta-row">
+                    <a href="tel:+381600000000" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        Pozovi: [UNESI BROJ]
+                    </a>
+                    <a href="#kontakt" class="btn-secondary">Pošalji upit ↓</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="https://cdn.pixabay.com/photo/2015/06/07/23/08/excavators-800996_1280.jpg"
+                    alt="Bager na gradilištu">
+            </div>
+        </div>
+    </header>
+
+    <section class="services">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">ČIME SE BAVIMO</div>
+                <h2 class="display">Usluge</h2>
+            </div>
+            <div class="service-list">
+                <div class="service-row">
+                    <span class="n mono">01</span>
+                    <div>
+                        <h3>Iskop temelja i kanala</h3>
+                        <p>Precizan iskop za temelje, instalacije i drenažu — za stambene i poslovne objekte.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <span class="n mono">02</span>
+                    <div>
+                        <h3>Rušenje objekata</h3>
+                        <p>Kontrolisano rušenje starih objekata, pomoćnih zgrada i konstrukcija.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <span class="n mono">03</span>
+                    <div>
+                        <h3>Prevoz šljunka, peska i zemlje</h3>
+                        <p>Dostava rasutog materijala kamionom kiperom, po dogovorenoj količini.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <span class="n mono">04</span>
+                    <div>
+                        <h3>Odvoz šuta i otpada</h3>
+                        <p>Čišćenje gradilišta nakon radova i odvoz građevinskog materijala.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <span class="n mono">05</span>
+                    <div>
+                        <h3>Ravnanje i priprema terena</h3>
+                        <p>Niveliranje placa pre gradnje ili nakon završenih radova.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <span class="n mono">06</span>
+                    <div>
+                        <h3>Sve ostalo što ide uz bager i kamion</h3>
+                        <p>Ako posao traži tešku mehanizaciju — javi se, dogovaramo se i za ono što nije na listi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="machines">
+        <div class="k2-mark">K2</div>
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow on-dark">NA TERENU</div>
+                <h2 class="display" style="color:var(--white)">Mašine</h2>
+            </div>
+            <div class="machine-grid">
+                <div class="machine-card">
+                    <div class="machine-photo">
+                        <img src="https://cdn.pixabay.com/photo/2016/02/03/22/25/excavators-1178241_1280.jpg"
+                            alt="Bager guseničar">
+                    </div>
+                    <div class="machine-body">
+                        <span class="tag">MAŠINA / 01</span>
+                        <h3>Bager guseničar</h3>
+                        <p>Za iskop, utovar i rušenje, na svakom terenu.</p>
+                        <div class="spec-row"><span>DUBINA ISKOPA</span><b>[UNESI]</b></div>
+                        <div class="spec-row"><span>ZAPREMINA KAŠIKE</span><b>[UNESI]</b></div>
+                    </div>
+                </div>
+                <div class="machine-card">
+                    <div class="machine-photo">
+                        <img src="https://cdn.pixabay.com/photo/2016/04/09/21/30/construction-1319002_1280.jpg"
+                            alt="Kamion kiper">
+                    </div>
+                    <div class="machine-body">
+                        <span class="tag">MAŠINA / 02</span>
+                        <h3>Kamion kiper</h3>
+                        <p>Prevoz rasutog materijala i odvoz šuta sa gradilišta.</p>
+                        <div class="spec-row"><span>NOSIVOST</span><b>[UNESI]</b></div>
+                        <div class="spec-row"><span>ZAPREMINA SANDUKA</span><b>[UNESI]</b></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="radovi">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">PORTFOLIO</div>
+                <h2 class="display">Radovi</h2>
+            </div>
+            <div class="gal-grid">
+                <a href="#"><img src="https://cdn.pixabay.com/photo/2017/04/18/13/04/construction-site-2239006_1280.jpg"
+                        alt="Radovi na gradilištu"><span class="gal-tag">ISKOP</span></a>
+                <a href="#"><img src="https://cdn.pixabay.com/photo/2013/02/26/05/38/ruin-86233_1280.jpg"
+                        alt="Rušenje objekta"><span class="gal-tag">RUŠENJE</span></a>
+                <a href="#"><img src="https://cdn.pixabay.com/photo/2012/07/06/20/23/excavator-51665_1280.jpg"
+                        alt="Bager na terenu"><span class="gal-tag">TEREN</span></a>
+                <a href="#"><img src="https://cdn.pixabay.com/photo/2016/04/09/21/30/construction-1319002_1280.jpg"
+                        alt="Prevoz materijala"><span class="gal-tag">PREVOZ</span></a>
+            </div>
+            <p class="mono" style="font-size:11.5px; color:var(--steel); margin-top:14px;">* privremene fotografije —
+                zameni sopstvenim slikama radova pre objave</p>
+        </div>
+    </section>
+
+    <section class="adv" id="prednosti">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">ZAŠTO K2 TRANSKOP</div>
+                <h2 class="display">Prednosti</h2>
+            </div>
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h3>Brza reakcija</h3>
+                    <p>Dogovor i izlazak na teren u najkraćem roku.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Sopstvena mehanizacija</h3>
+                    <p>Radimo sa svojim bagerima i kamionima — bez podizvođača.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Iskustvo na terenu</h3>
+                    <p>Godine rada na iskopima, rušenjima i prevozu svih vrsta.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Poštovanje rokova</h3>
+                    <p>Posao završavamo u dogovorenom terminu.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Jasna cena</h3>
+                    <p>Cena se dogovara unapred, bez skrivenih troškova.</p>
+                </div>
+                <div class="adv-item">
+                    <h3>Svaki teren</h3>
+                    <p>Od uskih gradskih placeva do otvorenih parcela van grada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+        <div class="k2-mark">K2</div>
+        <div class="wrap">
+            <div class="contact-grid">
+                <div>
+                    <div class="eyebrow on-dark">JAVITE NAM SE</div>
+                    <h2 class="display">Zovite za besplatnu procenu</h2>
+                    <p class="sub">Opišite posao telefonom — iskop, rušenje ili prevoz — i dogovaramo izlazak na teren.
+                    </p>
+                    <a href="tel:+381600000000" class="contact-call-big">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        [UNESI BROJ]
+                    </a>
+                </div>
+                <div class="contact-card">
+                    <h3>BRZI PODACI</h3>
+                    <div class="contact-row"><span>Telefon</span><span>[UNESI BROJ]</span></div>
+                    <div class="contact-row"><span>Viber / WhatsApp</span><span>[UNESI BROJ]</span></div>
+                    <div class="contact-row"><span>Email</span><span>[UNESI EMAIL]</span></div>
+                    <div class="contact-row"><span>Teren rada</span><span>[UNESI REGION]</span></div>
+                    <div class="contact-row"><span>Radno vreme</span><span>Pon–Sub, 07–19h</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>© 2026 K2 Transkop — Iskopi, rušenje i prevoz materijala.</footer>
+
+    <div class="sticky-call">
+        <a href="tel:+381600000000">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Pozovi odmah
+        </a>
+    </div>
+
+</body>
+
+</html>
